@@ -173,8 +173,8 @@ figcaption{font-size:.86rem; color:var(--muted); margin-top:8px; text-align:cent
 
   <h3>١) الغطاء النباتي <span dir="ltr">NDVI</span></h3>
   <p>
-    متوسط <span dir="ltr">NDVI</span> على كل المنطقة بيفضل منخفض، لأن أغلب المساحة صحراء جرداء، لكنه بيطلع من ٠٫٠٨١ سنة ٢٠١٩
-    إلى ٠٫٠٩٤ سنة ٢٠٢٦. المؤشر الأوضح هو نسبة البكسلات اللي فيها نبات فعلي:
+    متوسط <span dir="ltr">NDVI</span> على كل المنطقة بيفضل منخفض، لأن أغلب المساحة صحراء جرداء، لكنه بيطلع من ٠٫٠٨٠٩ سنة ٢٠١٩
+    إلى ٠٫٠٩٣٦ سنة ٢٠٢٦، وده مطابق لعمود NDVI في الجدول. المؤشر الأوضح هو نسبة البكسلات اللي فيها نبات فعلي:
   </p>
   <div class="big">
     <div><b>٠٫١٨٪</b><span>من البكسلات فيها <span dir="ltr">NDVI &gt; 0.15</span> سنة ٢٠١٧</span></div>
@@ -369,8 +369,8 @@ series.forEach(r => {
   s += `<text x="${P.l - 10}" y="${H - P.b}" font-size="11" text-anchor="end" fill="#1f4e79">0.078</text>`;
   s += `<text x="${W - P.r + 10}" y="${P.t + 4}" font-size="11" fill="#2f7d4f">7.5%</text>`;
   s += `<text x="${W - P.r + 10}" y="${H - P.b}" font-size="11" fill="#2f7d4f">0%</text>`;
-  s += `<text x="${W / 2}" y="16" font-size="12" text-anchor="middle" fill="#1f4e79">متوسط NDVI</text>`;
-  s += `<text x="${W / 2}" y="${H - 2}" font-size="12" text-anchor="middle" fill="#2f7d4f">نسبة البكسلات بـ NDVI &gt; 0.15</text>`;
+  s += `<text x="${P.l + 70}" y="14" font-size="12" text-anchor="middle" fill="#1f4e79">متوسط NDVI</text>`;
+  s += `<text x="${W - P.r - 100}" y="14" font-size="12" text-anchor="middle" fill="#2f7d4f">نسبة البكسلات بـ NDVI &gt; 0.15</text>`;
   s += '</svg>';
   document.getElementById('chart').innerHTML = s;
 })();
