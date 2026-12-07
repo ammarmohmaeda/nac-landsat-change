@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رصد التغير العمراني في العاصمة الإدارية الجديدة بلاندسات ٨/٩</title>
+<meta name="description" content="سلسلة زمنية من صور لاندسات ٨ و٩ بانعكاس سطحي للمستوى الثاني، ٢٠١٧ إلى ٢٠٢٦: مركّبات وسيطة سنوية، NDVI، وطبقة تغير NDBI فوق العاصمة الإدارية الجديدة.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">استشعار عن بعد · تحليل تغير · Landsat Collection 2 Level-2</p>
+    <h1>رصد التغير العمراني في العاصمة الإدارية الجديدة</h1>
+    <p class="lede">
+      سلسلة زمنية سنوية من صور لاندسات ٨ و٩ (انعكاس سطحي، <span dir="ltr">L2</span>) من ٢٠١٧ إلى ٢٠٢٦ فوق منطقة العاصمة الإدارية.
+      المركّب السنوي الوسيط، ومؤشر الغطاء النباتي <span dir="ltr">NDVI</span>، ومؤشر العمران <span dir="ltr">NDBI</span>، وطبقة تغير بين أول سنة وآخر سنة.
+    </p>
+    <div class="hero-links">
+      <a class="btn" href="https://github.com/ammarmohmaeda/nac-landsat-change" target="_blank" rel="noopener">الكود على GitHub</a>
+      <a class="btn ghost" href="#code">السكربت الكامل</a>
+      <a class="btn ghost" href="https://ammarmohmaeda.github.io/nac-open-buildings/" target="_blank" rel="noopener">المشروع الثاني: Open Buildings</a>
+    </div>
+    <p class="pending" id="ee-app">
+      تطبيق <span dir="ltr">Earth Engine</span>: قيد النشر. الرابط هيتحط هنا أول ما التطبيق يتنشر من حساب صاحب المشروع.
+    </p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="stats" aria-label="أرقام سريعة">
+  <div><b>٨</b><span>سنوات في السلسلة</span></div>
+  <div><b>١٥–٣٤</b><span>مشهد لاندسات لكل سنة</span></div>
+  <div><b>٣٢٩</b><span>كم² مساحة منطقة الدراسة</span></div>
+  <div><b>٣٦٤٬٦٥٠</b><span>بكسل عند دقة ٣٠ متر</span></div>
+</section>
+
+<section id="area">
+  <h2>منطقة الدراسة</h2>
+  <p>
+    مستطيل يغطي قلب العاصمة الإدارية الجديدة شرق القاهرة، بين خطي طول <span dir="ltr">31.65</span> و<span dir="ltr">31.85</span> شرقاً،
+    وخطي عرض <span dir="ltr">29.90</span> و<span dir="ltr">30.05</span> شمالاً. المساحة نحو ٣٢٩ كم²، وده اللي بيغطي الحي الحكومي
+    والحي السكني والحي الدبلوماسي والطرق الرئيسية، ومعظمها كان صحراء فاضية سنة ٢٠١٧.
+  </p>
+  <p>
+    المنطقة مناسبة لدراسة تغير لأن التحول فيها حاد ومتوثّق: أرض صحراوية جرداء تتحول في أقل من عشر سنين إلى مدينة بمباني وطرق ومسطحات خضراء،
+    وده بيدي إشارة طيفية واضحة في صور لاندسات المجانية بدقة ٣٠ متر.
+  </p>
+</section>
+
+<section id="data">
+  <h2>البيانات</h2>
+  <table class="tbl">
+    <tr><th>العنصر</th><th>التفاصيل</th></tr>
+    <tr><td>المجموعة</td><td><span dir="ltr">LANDSAT/LC08/C02/T1_L2</span> و <span dir="ltr">LANDSAT/LC09/C02/T1_L2</span></td></tr>
+    <tr><td>النوع</td><td>انعكاس سطحي <span dir="ltr">Surface Reflectance</span> من المستوى الثاني، مصحّح جوياً</td></tr>
+    <tr><td>النطاقات</td><td><span dir="ltr">SR_B2</span> أزرق، <span dir="ltr">SR_B3</span> أخضر، <span dir="ltr">SR_B4</span> أحمر، <span dir="ltr">SR_B5</span> قريب تحت الحمراء، <span dir="ltr">SR_B6</span> تحت حمراء قصيرة، <span dir="ltr">SR_B7</span></td></tr>
+    <tr><td>المدى الزمني</td><td>١ يناير ٢٠١٧ إلى ١ يناير ٢٠٢٧</td></tr>
+    <tr><td>فلتر السحاب</td><td>مشاهد بمتوسط تغطية سحابية أقل من ٢٠٪ (<span dir="ltr">CLOUD_COVER &lt; 20</span>)</td></tr>
+    <tr><td>التحويل</td><td><span dir="ltr">SR = DN × 0.0000275 − 0.2</span> لكل نطاق بصري</td></tr>
+    <tr><td>الدقة</td><td>٣٠ متر، شبكة <span dir="ltr">UTM 36N</span></td></tr>
+  </table>
+  <p class="note">
+    الأرقام في الصفحة محسوبة من نفس مشاهد لاندسات المجانية عبر <span dir="ltr">Microsoft Planetary Computer</span> (واجهة <span dir="ltr">STAC</span> عامة)،
+    بنفس خطوات السكربت المرفوع: نفس المنطقة، نفس فلتر السحاب، نفس المركّب الوسيط، ونفس المعادلات. مش ناتج تشغيل داخل حساب
+    <span dir="ltr">Earth Engine</span>، والسكربت اللي بيعمل نفس الشغل موجود تحت بالكامل.
+  </p>
+</section>
+
+<section id="method">
+  <h2>المنهجية</h2>
+  <ol class="steps">
+    <li><b>تجميع المشاهد:</b> لاندسات ٨ و٩ مع بعض في مجموعة واحدة، مقصوصة على منطقة الدراسة، بعد فلتر السحاب.</li>
+    <li><b>مركّب وسيط لكل سنة:</b> الوسيط بكسل ببكسل لكل سنة على حدة. الوسيط بيشيل السحاب والظلال اللي فاتت من فلتر المشهد، وبيحافظ على القيمة النموذجية للسطح.</li>
+    <li><b>المؤشرات:</b> <span dir="ltr">NDVI = (B5 − B4) / (B5 + B4)</span> للغطاء النباتي، و<span dir="ltr">NDBI = (B6 − B5) / (B6 + B5)</span> للأسطح المبنية.</li>
+    <li><b>طبقة التغير:</b> <span dir="ltr">NDBI(2026) − NDBI(2017)</span>، وتقرأ على مقياس من −٠٫٣ إلى +٠٫٣.</li>
+  </ol>
+
+  <h3>ليه انعكاس سطحي <span dir="ltr">L2</span> مش <span dir="ltr">TOA</span>؟</h3>
+  <p>
+    الانعكاس العلوي <span dir="ltr">TOA</span> بيقيس الضوء اللي وصل السensor، وفيه أثر الغلاف الجوي والهباب. في منطقة صحراوية زي دي الفرق مش صغير،
+    و<span dir="ltr">NDVI</span> و<span dir="ltr">NDBI</span> بيتأثروا بيه مباشرة. النسخة الأولى من السكربت كانت على <span dir="ltr">T1_TOA</span>
+    واتعدلت لـ <span dir="ltr">T1_L2</span> مع معامل التحويل فوق، عشان المؤشرين يبقوا مقارنين بين السنين.
+  </p>
+
+  <h3>ليه الوسيط مش المتوسط؟</h3>
+  <p>
+    المتوسط بيتأثر بأي بكسل سحابي أو ظل فات الفلتر، والوسيط بيقاوم القيم الشاذة. عشان كده المركّب السنوي هنا وسيط.
+  </p>
+
+  <h3>ملاحظتان لازم تتقالوا</h3>
+  <ul class="plain">
+    <li>سنة ٢٠٢٦ ناقصة، لأن آخر مشهد فيها في ديسمبر ٢٠٢٦ والسنة لسه ما خلصتش، فمتوسطها مش زي سنة كاملة. أي مقارنة مع ٢٠٢٥ لازم تراعي ده.</li>
+    <li>السلسلة فيها فجوة عند ٢٠٢٣ و٢٠٢٤، لأنهم مش في قائمة السنوات الأصلية للسكربت. إضافتهم سطر واحد في <span dir="ltr">targetYears</span> وإعادة تشغيل.</li>
+  </ul>
+</section>
+
+<section id="results">
+  <h2>النتائج</h2>
+
+  <h3>١) الغطاء النباتي <span dir="ltr">NDVI</span></h3>
+  <p>
+    متوسط <span dir="ltr">NDVI</span> على كل المنطقة بيفضل منخفض، لأن أغلب المساحة صحراء جرداء، لكنه بيطلع من ٠٫٠٨١ سنة ٢٠١٩
+    إلى ٠٫٠٩٤ سنة ٢٠٢٦. المؤشر الأوضح هو نسبة البكسلات اللي فيها نبات فعلي:
+  </p>
+  <div class="big">
+    <div><b>٠٫١٨٪</b><span>من البكسلات فيها <span dir="ltr">NDVI &gt; 0.15</span> سنة ٢٠١٧</span></div>
+    <div><b>٦٫٦٨٪</b><span>نفس النسبة سنة ٢٠٢٦، حوالي ٣٧ ضعف</span></div>
+  </div>
+
+  <figure class="chart">
+    <figcaption>متوسط <span dir="ltr">NDVI</span> ونسبة البكسلات الخضراء لكل سنة</figcaption>
+    <div id="chart"></div>
+  </figure>
+
+  <table class="tbl num" id="tbl-series">
+    <thead><tr>
+      <th>السنة</th><th>مشاهد</th><th>متوسط NDVI</th><th>متوسط NDBI</th><th>NDVI &gt; 0.15</th><th>NDBI &lt; 0.05</th>
+    </tr></thead>
+    <tbody></tbody>
+  </table>
+
+  <h3>٢) الفيديو الزمني</h3>
+  <p>مركّبات سنوية، نفس التمدد اللوني في كل سنة عشان المقارنة تبقى عادلة، بترتيب ٢٠١٧ ثم ٢٠١٨ ثم ٢٠١٩ ثم ٢٠٢٠ ثم ٢٠٢١ ثم ٢٠٢٢ ثم ٢٠٢٥ ثم ٢٠٢٦.</p>
+  <div class="player">
+    <img id="frame" src="rgb_2017.svg" alt="المركّب السنوي للعاصمة الإدارية">
+    <div class="player-bar">
+      <button id="play" type="button">تشغيل التسلسل</button>
+      <input id="slider" type="range" min="0" max="7" value="0" step="1" aria-label="السنة">
+      <span id="yearLabel">٢٠١٧</span>
+    </div>
+  </div>
+  <div class="frames">
+    <figure><img src="rgb_2017.svg" alt="مركّب لاندسات سنة ٢٠١٧" loading="lazy"><figcaption>٢٠١٧</figcaption></figure>
+    <figure><img src="rgb_2026.svg" alt="مركّب لاندسات سنة ٢٠٢٦" loading="lazy"><figcaption>٢٠٢٦</figcaption></figure>
+  </div>
+
+  <h3>٣) خريطة تغير <span dir="ltr">NDBI</span> بين ٢٠١٧ و٢٠٢٦</h3>
+  <figure class="mapfig">
+    <img src="change_ndbi.svg" alt="خريطة تغير NDBI بين ٢٠١٧ و٢٠٢٦" loading="lazy">
+    <figcaption>الأزرق: انخفاض <span dir="ltr">NDBI</span> · الأبيض: ثبات · الأحمر: ارتفاع. المقياس من −٠٫٣ إلى +٠٫٣.</figcaption>
+  </figure>
+  <p>
+    التغير متوسطه <b dir="ltr">−0.019</b> على كل المنطقة، و<b dir="ltr">13.7٪</b> من البكسلات انخفض فيها <span dir="ltr">NDBI</span>
+    بأكتر من ٠٫٠٥، و<b dir="ltr">8.2٪</b> بس ارتفع فيها <span dir="ltr">NDBI</span> بأكتر من ٠٫٠٥. والانخفاض مش عشوائي: متجمّع بالظبط
+    على الأحياء الجديدة والمسطحات الخضراء.
+  </p>
+
+  <h3>ليه <span dir="ltr">NDBI</span> بينزل مع العمران؟</h3>
+  <p>
+    ده أهم استنتاج في التحليل. <span dir="ltr">NDBI</span> مبني على إن الأسطح المبنية بترجع تحت حمراء قصيرة أكتر من قريب تحت الحمراء،
+    لكن في الصحرا الرملية الجرداء الرمل نفسه بيعمل كده، وبقوة أكبر من الأسفلت والخرسانة. فالنتيجة إن أرض فاضية ← مبنى
+    بتظهر كـ <b>انخفاض</b> في <span dir="ltr">NDBI</span> مش ارتفاع، وده اللي الخريطة بتقوله.
+  </p>
+  <p>
+    يعني في بيئة صحراوية زي العاصمة الإدارية، <span dir="ltr">NDBI</span> مقياس لاختلاف السطح عن الرمل، مش مقياس مباشر لكثافة المباني.
+    وده اللي بيخلي الخريطة الزرقا نفسها دليل على التغير: كل الأحياء اللي اتبنت بانت في مكانها.
+  </p>
+</section>
+
+<section id="code">
+  <h2>السكربت الكامل</h2>
+  <p class="note">سكربت <span dir="ltr">Google Earth Engine</span> (JavaScript، Code Editor). يشتغل كما هو بعد تعديل <span dir="ltr">targetYears</span> لو عايز سنين تانية.</p>
+  <pre class="code" id="script">var nac = ee.Geometry.Polygon([[
+  [31.65, 30.05], [31.85, 30.05],
+  [31.85, 29.90], [31.65, 29.90],
+  [31.65, 30.05]
+]]);
+
+var targetYears = [2017, 2018, 2019, 2020, 2021, 2022, 2025, 2026];
+var bands = ['SR_B2', 'SR_B3', 'SR_B4', 'SR_B5', 'SR_B6', 'SR_B7'];
+
+function prep(id) {
+  return ee.ImageCollection(id)
+    .filterBounds(nac)
+    .filterDate('2017-01-01', '2027-01-01')
+    .filter(ee.Filter.lt('CLOUD_COVER', 20))
+    .select(bands);
+}
+
+function toSR(img) {
+  var optical = img.select('SR_B.').multiply(0.0000275).add(-0.2);
+  return img.addBands(optical, null, true);
+}
+
+var combined = prep('LANDSAT/LC08/C02/T1_L2')
+  .merge(prep('LANDSAT/LC09/C02/T1_L2'))
+  .map(toSR);
+
+var annual = ee.ImageCollection.fromImages(
+  ee.List(targetYears).map(function(year) {
+    year = ee.Number(year);
+    var start = ee.Date.fromYMD(year, 1, 1);
+    var yearly = combined.filterDate(start, start.advance(1, 'year'));
+    return yearly.median().clip(nac)
+      .set('year', year)
+      .set('count', yearly.size())
+      .set('system:time_start', start.millis());
+  })
+).filter(ee.Filter.gt('count', 0)).sort('year');
+
+print('Years:', annual.aggregate_array('year'));
+print('Images per year:', annual.aggregate_array('count'));
+
+var vis = {bands: ['SR_B4', 'SR_B3', 'SR_B2'], min: 0.0, max: 0.3};
+Map.centerObject(nac, 12);
+
+var frames = annual.map(function(img) {
+  return img.visualize(vis).copyProperties(img, ['year', 'system:time_start']);
+});
+
+var ndvi = annual.map(function(img) {
+  return img.normalizedDifference(['SR_B5', 'SR_B4'])
+    .rename('NDVI')
+    .copyProperties(img, ['system:time_start', 'year']);
+});
+
+print(ui.Chart.image.series(ndvi, nac, ee.Reducer.mean(), 30)
+  .setOptions({title: 'NDVI yearly mean', pointSize: 4, lineWidth: 2}));
+
+function ndbi(img) {
+  return img.normalizedDifference(['SR_B6', 'SR_B5']);
+}
+
+var first = ndbi(ee.Image(annual.first()));
+var last = ndbi(ee.Image(annual.sort('year', false).first()));
+var change = last.subtract(first);
+
+Map.addLayer(change, {min: -0.3, max: 0.3, palette: ['blue', 'white', 'red']}, 'Built-up change');</pre>
+</section>
+
+<section id="sources">
+  <h2>المصادر</h2>
+  <ul class="plain">
+    <li>صور لاندسات ٨ و٩، <span dir="ltr">Collection 2 Level-2</span>، ملكية <span dir="ltr">USGS</span> / <span dir="ltr">NASA</span>، ومتاحة مجاناً.</li>
+    <li>الوصول للمشاهد والبيانات في الحساب: <span dir="ltr">Microsoft Planetary Computer STAC API</span>.</li>
+    <li>السكربت الأصلي: <span dir="ltr">Google Earth Engine Code Editor</span>، ونفس الخطوات مطبقة خارج <span dir="ltr">Earth Engine</span> للحصول على الأرقام المنشورة.</li>
+  </ul>
+  <p class="note">تاريخ الحساب: ٧ ديسمبر ٢٠٢٦.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>عمل <b>عمار محمد</b> · نظم المعلومات الجغرافية والاستشعار عن بعد</p>
+    <p class="small">صفحة ثابتة بدون خادم. البيانات والأرقام في هذه الصفحة محسوبة من صور لاندسات المجانية.</p>
+  </div>
+</footer>
+
+<script>
+const series = [
+  {year: 2017, scenes: 16, ndvi: 0.0829, ndbi: 0.0974, veg: 0.18,  built: 0.68},
+  {year: 2018, scenes: 15, ndvi: 0.0827, ndbi: 0.0956, veg: 0.37,  built: 1.16},
+  {year: 2019, scenes: 17, ndvi: 0.0809, ndbi: 0.0961, veg: 0.43,  built: 1.29},
+  {year: 2020, scenes: 18, ndvi: 0.0821, ndbi: 0.0941, veg: 1.06,  built: 2.52},
+  {year: 2021, scenes: 17, ndvi: 0.0843, ndbi: 0.0961, veg: 2.10,  built: 3.61},
+  {year: 2022, scenes: 25, ndvi: 0.0868, ndbi: 0.0885, veg: 3.90,  built: 7.07},
+  {year: 2025, scenes: 34, ndvi: 0.0917, ndbi: 0.0773, veg: 6.27,  built: 13.12},
+  {year: 2026, scenes: 31, ndvi: 0.0936, ndbi: 0.0787, veg: 6.68,  built: 13.49}
+];
+
+const ar = n => n.toLocaleString('ar-EG');
+
+const tb = document.querySelector('#tbl-series tbody');
+series.forEach(r => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${ar(r.year)}</td><td>${ar(r.scenes)}</td><td dir="ltr">${r.ndvi.toFixed(4)}</td>
+    <td dir="ltr">${r.ndbi.toFixed(4)}</td><td dir="ltr">${r.veg.toFixed(2)}%</td><td dir="ltr">${r.built.toFixed(2)}%</td>`;
+  tb.appendChild(tr);
+});
+
+// خط بسيط بالـ SVG: متوسط NDVI ونسبة البكسلات الخضراء
+(function () {
+  const W = 760, H = 320, P = {t: 24, r: 48, b: 44, l: 48};
+  const xs = i => P.l + i * (W - P.l - P.r) / (series.length - 1);
+  const y1 = v => P.t + (1 - (v - 0.078) / (0.096 - 0.078)) * (H - P.t - P.b);
+  const y2 = v => P.t + (1 - v / 7.5) * (H - P.t - P.b);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="NDVI لكل سنة">`;
+  for (let g = 0; g <= 4; g++) {
+    const y = P.t + g * (H - P.t - P.b) / 4;
+    s += `<line x1="${P.l}" y1="${y}" x2="${W - P.r}" y2="${y}" stroke="#e6e8ec"/>`;
+  }
+  const line = (key, f, color, w) => {
+    const d = series.map((r, i) => `${i ? 'L' : 'M'}${xs(i).toFixed(1)},${f(r[key]).toFixed(1)}`).join(' ');
+    let out = `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round"/>`;
+    series.forEach((r, i) => { out += `<circle cx="${xs(i).toFixed(1)}" cy="${f(r[key]).toFixed(1)}" r="3.5" fill="${color}"/>`; });
+    return out;
+  };
+  s += line('veg', y2, '#2f7d4f', 2.5);
+  s += line('ndvi', y1, '#1f4e79', 2.5);
+  series.forEach((r, i) => {
+    s += `<text x="${xs(i)}" y="${H - 16}" font-size="12" text-anchor="middle" fill="#5a6270">${r.year}</text>`;
+  });
+  s += `<text x="${P.l - 10}" y="${P.t + 4}" font-size="11" text-anchor="end" fill="#1f4e79">0.096</text>`;
+  s += `<text x="${P.l - 10}" y="${H - P.b}" font-size="11" text-anchor="end" fill="#1f4e79">0.078</text>`;
+  s += `<text x="${W - P.r + 10}" y="${P.t + 4}" font-size="11" fill="#2f7d4f">7.5%</text>`;
+  s += `<text x="${W - P.r + 10}" y="${H - P.b}" font-size="11" fill="#2f7d4f">0%</text>`;
+  s += `<text x="${W / 2}" y="16" font-size="12" text-anchor="middle" fill="#1f4e79">متوسط NDVI</text>`;
+  s += `<text x="${W / 2}" y="${H - 2}" font-size="12" text-anchor="middle" fill="#2f7d4f">نسبة البكسلات بـ NDVI &gt; 0.15</text>`;
+  s += '</svg>';
+  document.getElementById('chart').innerHTML = s;
+})();
+
+// مشغّل التسلسل الزمني: ٨ مركّبات سنوية
+(function () {
+  const years = [2017, 2018, 2019, 2020, 2021, 2022, 2025, 2026];
+  const img = document.getElementById('frame');
+  const slider = document.getElementById('slider');
+  const label = document.getElementById('yearLabel');
+  const btn = document.getElementById('play');
+  let i = 0, timer = null;
+  const show = k => {
+    i = k;
+    img.src = 'rgb_' + years[i] + '.svg';
+    slider.value = i;
+    label.textContent = years[i].toLocaleString('ar-EG');
+  };
+  slider.addEventListener('input', () => show(+slider.value));
+  btn.addEventListener('click', () => {
+    if (timer) { clearInterval(timer); timer = null; btn.textContent = 'تشغيل التسلسل'; return; }
+    btn.textContent = 'إيقاف';
+    timer = setInterval(() => show((i + 1) % years.length), 900);
+  });
+})();
+</script>
+</body>
+</html>
