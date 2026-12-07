@@ -94,7 +94,7 @@ figcaption{font-size:.86rem; color:var(--muted); margin-top:8px; text-align:cent
       <a class="btn ghost" href="https://ammarmohmaeda.github.io/nac-open-buildings/" target="_blank" rel="noopener">المشروع الثاني: Open Buildings</a>
     </div>
     <p class="pending" id="ee-app">
-      تطبيق <span dir="ltr">Earth Engine</span>: قيد النشر. الرابط هيتحط هنا أول ما التطبيق يتنشر من حساب صاحب المشروع.
+      تطبيق <span dir="ltr">Earth Engine</span>: قيد النشر. النشر من الـ<span dir="ltr">Code Editor</span> بيحتاج كمان اختيار <span dir="ltr">Cloud Project</span> للسكربت، والرابط هيتحط هنا أول ما التطبيق يتنشر من حساب صاحب المشروع.
     </p>
   </div>
 </header>
@@ -144,9 +144,9 @@ figcaption{font-size:.86rem; color:var(--muted); margin-top:8px; text-align:cent
   <h2>المنهجية</h2>
   <ol class="steps">
     <li><b>تجميع المشاهد:</b> لاندسات ٨ و٩ مع بعض في مجموعة واحدة، مقصوصة على منطقة الدراسة، بعد فلتر السحاب.</li>
-    <li><b>مركّب وسيط لكل سنة:</b> الوسيط بكسل ببكسل لكل سنة على حدة. الوسيط بيشيل السحاب والظلال اللي فاتت من فلتر المشهد، وبيحافظ على القيمة النموذجية للسطح.</li>
+    <li><b>مركّب وسيط لكل سنة:</b> الوسيط بكسل ببكسل لكل سنة على حدة. الوسيط بيقلل أثر السحاب والظلال اللي فاتت من فلتر المشهد، لكنه مش بيضمن إزالتها: فلتر السحاب على مستوى المشهد كله والوسيط بيخفف البقايا، ومش بديل عن قناع سحاب بكسل ببكسل.</li>
     <li><b>المؤشرات:</b> <span dir="ltr">NDVI = (B5 − B4) / (B5 + B4)</span> للغطاء النباتي، و<span dir="ltr">NDBI = (B6 − B5) / (B6 + B5)</span> للأسطح المبنية.</li>
-    <li><b>طبقة التغير:</b> <span dir="ltr">NDBI(2026) − NDBI(2017)</span>، وتقرأ على مقياس من −٠٫٣ إلى +٠٫٣.</li>
+    <li><b>طبقة التغير:</b> <span dir="ltr">NDBI(2026) − NDBI(2017)</span>، وتقرأ على مقياس من −٠٫٣ إلى +٠٫٣. اللي بيتقاس هنا فرق مؤشر طيفي، مش تغير عمراني متحقق: مفيش تصنيف ولا تحقق ميداني وراه.</li>
   </ol>
 
   <h3>ليه انعكاس سطحي <span dir="ltr">L2</span> مش <span dir="ltr">TOA</span>؟</h3>
@@ -174,7 +174,7 @@ figcaption{font-size:.86rem; color:var(--muted); margin-top:8px; text-align:cent
   <h3>١) الغطاء النباتي <span dir="ltr">NDVI</span></h3>
   <p>
     متوسط <span dir="ltr">NDVI</span> على كل المنطقة بيفضل منخفض، لأن أغلب المساحة صحراء جرداء، لكنه بيطلع من ٠٫٠٨٠٩ سنة ٢٠١٩
-    إلى ٠٫٠٩٣٦ سنة ٢٠٢٦، وده مطابق لعمود NDVI في الجدول. المؤشر الأوضح هو نسبة البكسلات اللي فيها نبات فعلي:
+    إلى ٠٫٠٩٣٦ سنة ٢٠٢٦، وده مطابق لعمود NDVI في الجدول. المؤشر الأوضح هو نسبة البكسلات اللي قيم <span dir="ltr">NDVI</span> فيها فوق ٠٫١٥، وده مؤشر تقريبي على وجود غطاء نباتي مبني على قيم البكسلات، مش تأكيد ميداني لنبات حقيقي:
   </p>
   <div class="big">
     <div><b>٠٫١٨٪</b><span>من البكسلات فيها <span dir="ltr">NDVI &gt; 0.15</span> سنة ٢٠١٧</span></div>
